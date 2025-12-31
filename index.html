@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>To-Do OOP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-ios">
+
+<div class="app">
+
+  <aside class="panel left">
+    <h1>To-Do List LocalStorage</h1>
+
+    <form id="taskForm">
+      <input id="title" placeholder="Task title" required />
+      <textarea id="desc" placeholder="Description (optional)"></textarea>
+
+      <div class="row">
+        <input id="deadline" type="date" />
+        <select id="level">
+          <option>Easy</option>
+          <option>Normal</option>
+          <option>Hard</option>
+        </select>
+      </div>
+
+      <button class="primary">Add Task</button>
+    </form>
+
+    <div class="themes">
+      <button data-theme="ios" class="active">iOS</button>
+      <button data-theme="dark">Dark</button>
+      <button data-theme="neon">Neon</button>
+      <button data-theme="glass">Glass</button>
+    </div>
+    <center>
+    <small>LocalStorage • 4 Pilar OOP</small>
+    </center>
+  </aside>
+
+  <main class="panel right">
+    <input id="search" placeholder="🔍 Search task">
+
+    <div class="toolbar">
+      <select id="filter">
+        <option value="all">All</option>
+        <option value="pending">Pending</option>
+        <option value="done">Completed</option>
+      </select>
+
+      <select id="sort">
+        <option value="new">Newest</option>
+        <option value="old">Oldest</option>
+        <option value="deadline">By Deadline</option>
+      </select>
+
+      <button id="clearAll" class="danger">Clear All</button>
+    </div>
+
+    <div class="counter">
+      Total <b id="total">0</b> •
+      Done <b id="done">0</b> •
+      Left <b id="left">0</b>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <button id="showAll" class="show">Show All</button>
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Edit Task</h3>
+    <input id="editTitle">
+    <textarea id="editDesc"></textarea>
+    <input id="editDeadline" type="date">
+    <select id="editLevel">
+      <option>Easy</option>
+      <option>Normal</option>
+      <option>Hard</option>
+    </select>
+    <div class="modal-actions">
+      <button id="cancelEdit" class="ghost">Cancel</button>
+      <button id="saveEdit" class="primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLEAR CONFIRM -->
+<div id="confirmModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Clear all tasks?</h3>
+    <p>This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button id="cancelClear" class="ghost">Cancel</button>
+      <button id="confirmClear" class="danger">Yes, Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

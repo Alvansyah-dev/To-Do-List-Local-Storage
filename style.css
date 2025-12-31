@@ -1,0 +1,192 @@
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,system-ui;
+  --accent:#00d9ff;
+  --danger:#ff4d5a;
+  background:#eefaff;
+  color:#111;
+}
+
+/* THEMES */
+body.theme-ios{
+  --bg:linear-gradient(135deg,#93d1fa,#ade2ff);
+  --panel:rgba(137, 247, 243, 0);
+  --card:rgba(121, 200, 240, 0.88);
+}
+body.theme-dark{
+  --bg:#0f0f0f;
+  --panel:#1c1c1c;
+  --card:#242424;
+  color:#fff;
+}
+body.theme-neon{
+  --bg:radial-gradient(circle at top,#041a3a,#000814);
+  --panel:rgba(5,20,55,.9);
+  --card:rgba(10,35,80,.9);
+  --accent:#00a9a9;
+  --danger:#ff1e1e;
+  color:#9ffcff;
+}
+body.theme-glass{
+  --bg:linear-gradient(135deg,#7dd3fc,#a7f3d0);
+  --panel:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.6);
+}
+body{background:var(--bg)}
+
+/* LAYOUT */
+.app{display:flex;gap:24px;padding:24px;min-height:100vh}
+.panel{
+  background:var(--panel);
+  backdrop-filter:blur(22px);
+  border-radius:26px;
+  padding:24px;
+  box-shadow:0 25px 60px rgba(0,0,0,.18);
+}
+.left{width:340px;display:flex;flex-direction:column;gap:18px}
+.right{flex:1;display:flex;flex-direction:column;gap:18px}
+
+/* FORM */
+input,textarea,select{
+  width:100%;
+  padding:14px 16px;
+  border:none;
+  border-radius:14px;
+  background:var(--card);
+  color:inherit;
+}
+textarea{height:80px;resize:none}
+.row{display:flex;gap:12px}
+
+/* BUTTON */
+button{
+  padding:14px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  transition:.25s;
+}
+.primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 10px 30px rgba(0,217,255,.45);
+}
+.primary:hover{transform:translateY(-2px)}
+.danger{background:var(--danger);color:#fff}
+.ghost{background:transparent;border:2px dashed var(--accent);color:var(--accent)}
+.show{border:2px dashed var(--accent);background:transparent;color:var(--accent)}
+.show.active{background:var(--accent);color:#fff;box-shadow:0 0 25px var(--accent)}
+
+/* THEME BUTTON */
+.themes{display:flex;gap:10px}
+.themes button{
+  flex:1;background:transparent;
+  border:2px solid rgba(255,255,255,.25);
+  border-radius:999px;opacity:.6
+}
+.themes button.active{
+  opacity:1;color:var(--accent);
+  border-color:var(--accent);
+  box-shadow:0 0 12px var(--accent)
+}
+
+/* TASK */
+#taskList{display:flex;flex-direction:column;gap:16px}
+li{
+  background:var(--card);
+  padding:18px 20px;
+  border-radius:20px;
+  display:flex;
+  justify-content:space-between;
+  box-shadow:0 15px 35px rgba(0,0,0,.15);
+}
+li.easy{border-left:5px solid #22ffc7}
+li.normal{border-left:5px solid #ffd86b}
+li.hard{border-left:5px solid #ff5f6d}
+li.done{opacity:.6;text-decoration:line-through}
+
+.task-actions{display:flex;gap:10px}
+.task-actions button{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.25)
+}
+.task-actions .check.checked{
+  background:#00ff5e;color:#eb0f0f;
+  box-shadow:0 0 18px #00ff5e;
+  animation:pop .25s ease
+}
+@keyframes pop{
+  0%{transform:scale(.6)}
+  70%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.35);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+}
+.hidden{display:none}
+.modal-card{
+  background:var(--card);
+  padding:24px;
+  border-radius:22px;
+  width:90%;max-width:380px;
+}
+.modal-actions{display:flex;gap:12px;margin-top:16px}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:24px;right:24px;
+  background:rgba(30,30,30,.85);
+  backdrop-filter:blur(12px);
+  color:#fff;padding:14px 20px;
+  border-radius:16px;
+  opacity:0;transform:translateY(20px);
+  transition:.35s;
+}
+#toast.show{opacity:1;transform:none}
+
+/* ===== FORM SPACING FIX ===== */
+#taskForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* ini kunci utamanya */
+}
+
+#taskForm input,
+#taskForm textarea,
+#taskForm select {
+  margin: 0;
+}
+
+/* ===== TOOLBAR SPACING FIX ===== */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* jarak antar All / Newest / Clear */
+}
+
+body.theme-ios input,
+body.theme-ios textarea,
+body.theme-ios select {
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.6),
+    0 6px 18px rgba(0,0,0,.08);
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .app{flex-direction:column}
+  .left{width:100%}
+}
